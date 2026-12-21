@@ -2,6 +2,11 @@
 
 A web application that allows you to store used snippets and prompts locally on your machine. You can manage, add, view different snippets and easily copy them with one click.
 
+## Download Cue for Mac
+
+Download **Cue-macOS-arm64.zip** from [GitHub Releases](https://github.com/Danieldkdao/cue/releases/latest)
+This build is for Apple Silicon Macs. Windows support is planned. Unzip it, drag Cue to Applications, then open it. No Node.js or account needed. Your snippets are stored on your Mac.
+
 ## Screenshots
 
 ![Home Image](./public/images/home.png)

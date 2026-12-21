@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -12,8 +13,11 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+    root: path.resolve(__dirname, "../.."),
   },
   serverExternalPackages: ["better-sqlite3"],
+  output: "standalone",
+  outputFileTracingRoot: path.resolve(__dirname, "../.."),
 };
 
 export default nextConfig;
