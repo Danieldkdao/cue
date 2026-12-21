@@ -87,7 +87,7 @@ Run these commands from the root of the Cue repository:
 
 ```bash
 pnpm install --frozen-lockfile
-NEXT_TELEMETRY_DISABLED=1 pnpm --filter @cue/web build
+CUE_DESKTOP_BUILD=1 NEXT_TELEMETRY_DISABLED=1 pnpm --filter @cue/web build
 env -u CUE_SIGN_IDENTITY node scripts/package-cue.mjs
 open release-out/unsigned/Cue-darwin-arm64/Cue.app
 ```

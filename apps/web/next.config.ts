@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["better-sqlite3"],
   output: "standalone",
   outputFileTracingRoot: path.resolve(__dirname, "../.."),
+  experimental: {
+    isrFlushToDisk: process.env.CUE_DESKTOP_BUILD !== "1",
+  },
 };
 
 export default nextConfig;
