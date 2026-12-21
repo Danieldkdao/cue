@@ -4,6 +4,8 @@ const {
   dialog,
   session,
   utilityProcess,
+  ipcMain,
+  shell,
 } = require("electron");
 const { randomBytes } = require("node:crypto");
 const { join } = require("node:path");
@@ -18,6 +20,25 @@ let window;
 let exited = false;
 let quitting = false;
 let errors = "";
+
+ipcMain.on("cue:open-external-link", (event, href) => {
+  const frame = event.senderFrame;
+  if (
+    !window ||
+    !frame ||
+    frame.parent !== null ||
+    event.sender !== window.webContents ||
+    typeof href !== "string"
+  )
+    return;
+  try {
+    if (new URL(frame.url).origin !== origin) return;
+    const url = new URL(href);
+    if (url.origin === origin || url.username || url.password) return;
+    if (url.protocol !== "https:" && url.protocol !== "http:") return;
+    void shell.openExternal(url.href).catch((error) => console.error(error));
+  } catch {}
+});
 
 const remember = (chunk) => {
   process.stderr.write(chunk);
@@ -108,6 +129,7 @@ const start = async () => {
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,
+      preload: join(__dirname, "preload.cjs"),
     },
   });
   window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
